@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+/* Theme tokens arrive as CSS variables from ThemeManager. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--accent-text);
+  --color-compare: var(--c-compare);
+  --color-swap: var(--c-swap);
+  --color-write: var(--c-write);
+  --color-marker: var(--c-marker);
+  --color-sorted: var(--c-sorted);
+  --color-bar-from: var(--bar-from);
+  --color-bar-to: var(--bar-to);
+}
+
+/* Fallback (Midnight) before the script applies the saved theme. */
+:root {
+  --bg: #090d1a;
+  --blob-1: rgba(124, 58, 237, 0.3);
+  --blob-2: rgba(14, 165, 233, 0.22);
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #e7eaf6;
+  --muted: #8d94b3;
+  --accent: #8b5cf6;
+  --accent-text: #fff;
+  --bar-from: #6366f1;
+  --bar-to: #22d3ee;
+  --c-compare: #fbbf24;
+  --c-swap: #fb3f6c;
+  --c-write: #fb923c;
+  --c-marker: #e879f9;
+  --c-sorted: #34d399;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+body {
+  @apply font-sans antialiased;
+  min-height: 100dvh;
+}
+
+/* Slow-moving colour blobs behind the glass panels. */
+.backdrop {
+  position: fixed;
+  inset: -20vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vmax 40vmax at 15% 20%, var(--blob-1), transparent 70%),
+    radial-gradient(45vmax 45vmax at 85% 75%, var(--blob-2), transparent 70%);
+  animation: drift 26s ease-in-out infinite alternate;
+  transition: background 0.6s ease;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(-4vmax, 3vmax, 0) rotate(8deg);
+  }
+}
+
+.panel {
+  @apply rounded-2xl border border-line bg-surface backdrop-blur-xl;
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, var(--text) 6%, transparent) inset,
+    0 20px 50px -24px rgb(0 0 0 / 0.45);
+}
+
+/* Range inputs styled with the accent colour and a filled track. */
+input[type="range"].slider {
+  @apply h-5 w-full cursor-pointer appearance-none bg-transparent;
+  --fill: 50%;
+}
+input[type="range"].slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--fill),
+    color-mix(in srgb, var(--text) 14%, transparent) var(--fill)
+  );
+}
+input[type="range"].slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+}
+input[type="range"].slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  @apply appearance-none;
+  margin-top: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--text);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+  transition: transform 0.15s ease;
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--text);
+  border: 3px solid var(--accent);
+}
+input[type="range"].slider:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

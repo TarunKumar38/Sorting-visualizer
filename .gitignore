@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+# Local env, e.g. LEGACY_PATH. Never commit the secret path.
+.env.local
+*.local
